@@ -5,7 +5,7 @@ install_opencode() {
   if command -v opencode >/dev/null 2>&1; then
     return 0
   fi
-  curl -fsSL fsSL https://opencode.ai/v2/install | sh
+  curl -fsSL https://opencode.ai/v2/install | sh
 }
 
 install_opencode
@@ -22,6 +22,8 @@ if [ ! -d "$HOOKS_DIR" ]; then
 fi
 
 mkdir -p "$HOOKS_DIR"
+
+echo "Fetching from $MOD_DIR.."
 curl -LSsf "$MOD_DIR/prepare-commit-message" -o "$HOOKS_DIR/prepare-commit-message"
 chmod +x "$HOOKS_DIR/prepare-commit-message"
 
