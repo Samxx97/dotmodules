@@ -2,7 +2,7 @@
 set -eu
 
 install_opencode() {
-  if command -v opencode >/dev/null 2>&1;
+  if command -v opencode >/dev/null 2>&1; then
     return 0
   fi
   curl -fsSL fsSL https://opencode.ai/v2/install | sh
