@@ -1,6 +1,15 @@
 #!/bin/sh
 set -eu
 
+install_opencode() {
+  if command -v opencode >/dev/null 2>&1;
+    return 0
+  fi
+  curl -fsSL fsSL https://opencode.ai/v2/install | sh
+}
+
+install_opencode
+
 REPO_RAW="https://raw.githubusercontent.com/Samxx97/dotmodules/main"
 MOD_DIR="$REPO_RAW/modules/commit-msg-suggest"
 
