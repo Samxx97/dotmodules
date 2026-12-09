@@ -1,6 +1,15 @@
 #!/bin/sh
 set -eu
 
+for dir in "$HOME/usr/bin" "$HOME/.opencode/bin"; do
+  case ":$PATH:" in 
+    *":$dir:"*) ;;
+    *) PATH="$dir:$PATH" ;;
+  esac 
+done
+
+export PATH
+
 install_opencode() {
   if command -v opencode >/dev/null 2>&1; then
     return 0
