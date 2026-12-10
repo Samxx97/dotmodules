@@ -59,12 +59,12 @@ if [ -z "$SUGGESTIONS" ] && command -v curl >/dev/null 2>&1; then
   fi
 fi
 
-if [ -n "$SUGGESTIONS" ] && [ -e /dev/tty ]; then
+if [ -n "$SUGGESTIONS" ] && [ -e "$COMMIT_MSG_FILE" ]; then
   {
     printf '\n=== Suggested Commit Messages ===\n'
     printf '%s\n' "$SUGGESTIONS"
     printf '=================================\n\n'
-  } > /dev/tty
+  } > "$COMMIT_MSG_FILE"
 fi
 
 exit 0
