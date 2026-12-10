@@ -33,7 +33,7 @@ fi
 mkdir -p "$HOOKS_DIR"
 
 echo "Fetching from $MOD_DIR.."
-curl -LSsf "$MOD_DIR/prepare-commit-message" -o "$HOOKS_DIR/prepare-commit-message"
-chmod +x "$HOOKS_DIR/prepare-commit-message"
+curl -LSsf "$MOD_DIR/prepare-commit-msg" -o "$HOOKS_DIR/prepare-commit-msg"
+chmod +x "$HOOKS_DIR/prepare-commit-msg"
 
-echo "Installed prepare-commit-msg into $HOOK_DIR"
+echo "Installed prepare-commit-msg into $HOOKS_DIR"
