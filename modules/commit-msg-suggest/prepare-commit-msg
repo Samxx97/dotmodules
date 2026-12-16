@@ -4,20 +4,25 @@ set -euo pipefail
 COMMIT_MSG_FILE="$1"
 COMMIT_SOURCE="${2:-}"
 
+[[ $GIT_TRACING2 ]] && echo "prepare-commit-msg ..... Git Tracing is enabled"
+
 # Skip if amending, merging, squashing, or using a template/message file
 case "$COMMIT_SOURCE" in
   message|template|merge|squash|commit)
+    [[ $GIT_TRACING2 ]] && echo "prepare-commit-msg ..... Exiting as the git command is not relevant"
     exit 0
     ;;
 esac
 
 # Skip if the message file already has non-comment content
 if grep -qvE '^\s*(#|$)' "$COMMIT_MSG_FILE" 2>/dev/null; then
+  [[ $GIT_TRACING2 ]] && echo "prepare-commit-msg ..... Skipping as the commit msg file already has non default message, meaning it is already populated"
   exit 0
 fi
 
 DIFF="$(git diff --cached --no-color)"
 if [ -z "$DIFF" ]; then
+  [[ $GIT_TRACING2 ]] && echo "prepare-commit-msg ..... Skipping as there are no changes for us to generate commit message for"
   exit 0
 fi
 
@@ -67,4 +72,6 @@ if [ -n "$SUGGESTIONS" ] && [ -e "$COMMIT_MSG_FILE" ]; then
   } > "$COMMIT_MSG_FILE"
 fi
 
+
+[[ $GIT_TRACING2 ]] && echo "prepare-commit-msg ..... Finished generating message"
 exit 0
