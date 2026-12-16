@@ -6,6 +6,9 @@ COMMIT_SOURCE="${2:-}"
 
 [[ $GIT_TRACING2 ]] && echo "prepare-commit-msg ..... Git Tracing is enabled"
 
+
+[[ $GIT_TRACING2 ]] && echo "prepare-commit-msg ..... msg file: $COMMIT_MSG_FILE and commit source: $COMMIT_SOURCE"
+
 # Skip if amending, merging, squashing, or using a template/message file
 case "$COMMIT_SOURCE" in
   message|template|merge|squash|commit)
@@ -42,6 +45,9 @@ Rules:
 TMP_DIFF="$(mktemp /tmp/git-staged-diff.XXXXXX)"
 trap 'rm -f "$TMP_DIFF"' EXIT
 printf '%s\n' "$DIFF" > "$TMP_DIFF"
+
+
+[[ $GIT_TRACING2 ]] && echo "prepare-commit-msg ..... Diff: $DIFF"
 
 SUGGESTIONS=""
 
