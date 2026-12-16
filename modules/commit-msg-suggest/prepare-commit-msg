@@ -53,7 +53,7 @@ SUGGESTIONS=""
 
 # Primary: OpenCode CLI (uses your configured free/local model in opencode)
 if command -v opencode >/dev/null 2>&1; then
-  SUGGESTIONS="$(opencode run -f "$TMP_DIFF" "$PROMPT" 2>/dev/null || true)"
+  SUGGESTIONS="$(opencode run --standalone --file "$TMP_DIFF" "$PROMPT" 2>/dev/null || true)"
 fi
 
 # Fallback: Local Ollama server if opencode returned nothing
